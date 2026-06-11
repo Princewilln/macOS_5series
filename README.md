@@ -6,6 +6,12 @@
 
 Silent macOS deployment package for setting HP 5 Series monitor AI Noise Cancellation to OFF.
 
+
+
+https://github.com/user-attachments/assets/d893cafb-d17e-4fd9-aa99-2739bb52f45a
+
+
+
 Target OSD setting:
 
 ```text
