@@ -15,6 +15,7 @@ CONFIG_TEMPLATE_NAME="config.env"
 PLIST_PATH="/Library/LaunchDaemons/com.hp.hp5series.ainoisecancellation.off.plist"
 LABEL="com.hp.hp5series.ainoisecancellation.off"
 INSTALL_LOG="${LOG_ROOT}/install.log"
+START_INTERVAL_SECONDS="${HP_START_INTERVAL_SECONDS:-300}" # Default to 300 seconds
 PACKAGE_VERSION="2026.06.10.customer.1"
 
 log() {
@@ -144,9 +145,9 @@ fi
         <string>${INSTALL_PATH}/${WORKER_NAME}</string>
     </array>
     <key>RunAtLoad</key>
-    <true/>
+    <true />
     <key>StartInterval</key>
-    <integer>300</integer>
+    <integer>${START_INTERVAL_SECONDS}</integer>
     <key>StandardOutPath</key>
     <string>${LOG_ROOT}/${LABEL}.out</string>
     <key>StandardErrorPath</key>
