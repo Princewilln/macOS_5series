@@ -1,5 +1,7 @@
 # macOS_5series
 
+# PLEASE READ THIS DOCUMENT!!!!
+
 Silent macOS deployment package for setting HP 5 Series monitor AI Noise Cancellation to OFF.
 
 Target OSD setting:
@@ -43,7 +45,7 @@ config.env
 ```text
 Install-AINoiseCancellationSilent-SystemDeploy.zsh
 SetAINoiseOff.zsh
-Test-CustomerReady.zsh
+Test-DeployementReady.zsh
 Uninstall-AllNoiseCancellationSilent.zsh
 config.env
 hp-vcp-set
@@ -56,13 +58,13 @@ hp-vcp-set-apple-silicon.m
 
 ```zsh
 cd /path/to/macOS_5series
-sudo /bin/zsh ./Test-CustomerReady.zsh
+sudo /bin/zsh ./Test-DeploymentReady.zsh
 ```
 
 Successful result:
 
 ```text
-CUSTOMER READY: YES
+DEPLOYMENT READY: YES
 ```
 
 ## Install
@@ -102,7 +104,7 @@ cd /path/to/macOS_5series
 sudo /bin/zsh ./Uninstall-AllNoiseCancellationSilent.zsh
 ```
 
-The uninstaller also removes older v4 install artifacts if they are present.
+The uninstaller also removes previous install artifacts if they are present.
 
 ## Important Limitation
 

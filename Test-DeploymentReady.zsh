@@ -1,6 +1,6 @@
 #!/bin/zsh
 #
-# Live customer-readiness test for HP 5 Series AI Noise Cancellation OFF.
+# Live deployment-readiness test for HP 5 Series AI Noise Cancellation OFF.
 
 set -u
 
@@ -66,29 +66,29 @@ run_classic_test() {
 print_inventory
 
 if ! target_detected; then
-    /usr/bin/printf '\nCUSTOMER READY: NO\n'
+    /usr/bin/printf '\nDEPLOYMENT READY: NO\n'
     /usr/bin/printf 'No supported HP 5-series display was detected by macOS.\n'
     exit 1
 fi
 
 if [[ "$(/usr/bin/id -u)" -ne 0 ]]; then
-    /usr/bin/printf '\nCUSTOMER READY: NO\n'
+    /usr/bin/printf '\nDEPLOYMENT READY: NO\n'
     /usr/bin/printf 'Run this live test with sudo so the Apple Silicon display service can be opened.\n'
     exit 1
 fi
 
 if run_apple_silicon_test; then
-    /usr/bin/printf '\nCUSTOMER READY: YES\n'
+    /usr/bin/printf '\nDEPLOYMENT READY: YES\n'
     /usr/bin/printf 'The Apple Silicon DCPAVService DDC path accepted the HP AI Noise Cancellation OFF command.\n'
     exit 0
 fi
 
 if run_classic_test; then
-    /usr/bin/printf '\nCUSTOMER READY: YES\n'
+    /usr/bin/printf '\nDEPLOYMENT READY: YES\n'
     /usr/bin/printf 'The classic IOFramebuffer DDC path accepted the HP AI Noise Cancellation OFF command.\n'
     exit 0
 fi
 
-/usr/bin/printf '\nCUSTOMER READY: NO\n'
+/usr/bin/printf '\nDEPLOYMENT READY: NO\n'
 /usr/bin/printf 'No macOS DDC path accepted the HP AI Noise Cancellation OFF command.\n'
 exit 1
