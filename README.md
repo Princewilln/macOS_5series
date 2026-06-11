@@ -2,6 +2,8 @@
 
 # PLEASE READ THIS DOCUMENT!!!!
 
+# Engineers may need to modify scripts or tweak your environment if script does not work as shipped, as HERO-Lab cannot explicitly have all configs/setup in your environment. This has been tested and validated to work on PRO and AIR Apple OS's in our Lab.
+
 Silent macOS deployment package for setting HP 5 Series monitor AI Noise Cancellation to OFF.
 
 Target OSD setting:
